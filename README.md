@@ -1,7 +1,9 @@
-# Tréningová pripravenosť – fuzzy webová aplikácia (PWA)
+# Tréningová pripravenosť – fuzzy webová aplikácia
 
 Webová aplikácia, ktorá z dát z Apple Watch (aplikácia Zdravie) a subjektívneho pocitu odporučí intenzitu
 a typ dnešného tréningu pomocou hierarchického Mamdaniho fuzzy systému.
+
+Dostupná na: https://mckikis.github.io/fuzzy-trening/
 
 
 ## Ako aplikácia funguje
