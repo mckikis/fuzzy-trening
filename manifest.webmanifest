@@ -1,0 +1,16 @@
+{
+  "name": "Tréningová pripravenosť",
+  "short_name": "Pripravenosť",
+  "description": "Fuzzy systém, ktorý z dát z Apple Watch a pocitu odporučí intenzitu dnešného tréningu.",
+  "lang": "sk",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#6594cb",
+  "icons": [
+    { "src": "ikony/ikona-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "ikony/ikona-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "ikony/ikona-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

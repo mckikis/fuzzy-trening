@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tréningová pripravenosť</title>
+  <meta name="description" content="Fuzzy systém, ktorý z dát z Apple Watch a pocitu odporučí intenzitu dnešného tréningu.">
+  <!-- pwa, aplikaciu je mozne nainstalovat na plochu mobilu aj pocitaca -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#6594cb">
+  <link rel="icon" href="ikony/ikona-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="ikony/ikona-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Pripravenosť">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<!-- horna lista s nazvom a ikonou informacii -->
+<header class="lista">
+  <div class="logo"><span class="bodka"></span><span>Tréningová pripravenosť</span></div>
+  <button id="btn-info" class="ikona" title="Ako to funguje" aria-label="Ako to funguje">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r="0.6" fill="currentColor"/></svg>
+  </button>
+</header>
+
+<!-- male ikonky i pri nazvoch rozbalia kratky popis pojmu -->
+<main class="mriezka">
+  <!-- vstupy -->
+  <section class="karta">
+    <h2>Vstupné hodnoty</h2>
+    <div class="scenare" id="scenare">
+      <button class="scenar aktivny" data-scenar="dnes">Aktuálny deň</button>
+      <button class="scenar" data-scenar="zla_noc">Po zlej noci</button>
+      <button class="scenar" data-scenar="regeneracia">Po ideálnej regenerácii</button>
+      <button class="scenar" data-scenar="narast">Náhly nárast záťaže</button>
+    </div>
+    <p id="scenar-popis" class="scenar-popis"></p>
+
+    <div class="vstup">
+      <div class="riadok">
+        <span><label for="tep">Pokojový tep</label><button class="mini-info" data-pre="def-tep" aria-label="Čo je pokojový tep">i</button></span>
+        <span class="hodnota"><b id="tep-h">–</b> bpm</span>
+      </div>
+      <p class="definicia" id="def-tep" hidden>Údery srdca za minútu v pokoji. Vyšší ako zvyčajne = telo sa ešte zotavuje.</p>
+      <input type="range" id="tep" min="40" max="95" step="1">
+      <div class="napoveda" id="tep-n"></div>
+    </div>
+
+    <div class="vstup">
+      <div class="riadok">
+        <span><label for="hrv">HRV</label><button class="mini-info" data-pre="def-hrv" aria-label="Čo je HRV">i</button></span>
+        <span class="hodnota"><b id="hrv-h">–</b> ms</span>
+      </div>
+      <p class="definicia" id="def-hrv" hidden>Variabilita srdcovej frekvencie, kolísanie času medzi údermi srdca.
+        Vyššia = oddýchnuté telo, nižšia = únava alebo stres.</p>
+      <input type="range" id="hrv" min="10" max="140" step="1">
+      <div class="napoveda" id="hrv-n"></div>
+    </div>
+
+    <div class="vstup">
+      <div class="riadok">
+        <span><label for="pocit">Pocit</label><button class="mini-info" data-pre="def-pocit" aria-label="Čo je pocit">i</button></span>
+        <span class="hodnota"><b id="pocit-h">–</b> / 10</span>
+      </div>
+      <p class="definicia" id="def-pocit" hidden>Ako sa dnes cítiš, 0 = som chorá, 10 = výborne. Nahrádza spánok,
+        ktorý hodinky nemerajú.</p>
+      <input type="range" id="pocit" min="0" max="10" step="1">
+      <div class="napoveda" id="pocit-n"></div>
+    </div>
+
+    <div class="vstup">
+      <div class="riadok">
+        <span><label for="acwr">ACWR</label><button class="mini-info" data-pre="def-acwr" aria-label="Čo je ACWR">i</button></span>
+        <span class="hodnota"><b id="acwr-h">–</b></span>
+      </div>
+      <p class="definicia" id="def-acwr" hidden>Pomer záťaže: záťaž za 7 dní / priemer za 28 dní.
+        1 = ako zvyčajne, nad 1,5 = riziko preťaženia.</p>
+      <input type="range" id="acwr" min="0" max="3" step="0.01">
+      <div class="napoveda" id="acwr-n"></div>
+    </div>
+  </section>
+
+  <!-- vysledok -->
+  <section class="karta">
+    <h2>Odporúčanie<button class="mini-info" data-pre="def-index" aria-label="Čo je index pripravenosti">i</button></h2>
+    <p class="definicia" id="def-index" hidden>Index pripravenosti: 0–25 regenerácia, 25–45 ľahký, 45–65 bežný,
+      65–100 náročný tréning. Regenerácia = zotavenie vypočítané z tepu a HRV.</p>
+    <div class="vysledok">
+      <div class="index"><span id="index">–</span><small>/ 100</small></div>
+      <div>
+        <div id="kategoria" class="cip">–</div>
+        <p id="popis" class="popis"></p>
+        <p id="detail" class="napoveda"></p>
+      </div>
+    </div>
+
+    <h3>Výstup fuzzy systému<button class="mini-info" data-pre="def-graf" aria-label="Ako čítať graf">i</button></h3>
+    <p class="definicia" id="def-graf" hidden>Farebné plochy = výstupné množiny orezané na silu pravidiel.
+      Zvislá čiara = ich ťažisko, teda výsledný index.</p>
+    <svg id="graf" viewBox="0 0 600 210" class="graf" role="img" aria-label="Výstupné fuzzy množiny"></svg>
+    <div id="legenda" class="legenda"></div>
+
+    <h3>Vhodnosť typu tréningu<button class="mini-info" data-pre="def-typy" aria-label="Ako sa vyberá typ tréningu">i</button></h3>
+    <p class="definicia" id="def-typy" hidden>Intenzita tréningu musí sedieť s indexom a ak je to možné, od podobného
+      tréningu má uplynúť dosť času (operátor <i>and if possible</i>).</p>
+    <div id="typy" class="typy"></div>
+
+    <details class="pravidla">
+      <summary>Prečo? Aktivované pravidlá</summary>
+      <ul id="pravidla"></ul>
+    </details>
+  </section>
+</main>
+
+<!-- informacie o aplikacii a vysvetlivky -->
+<dialog id="dlg-info" class="dialog">
+  <div class="dlg-hlava"><h2>Ako to funguje</h2><button class="zavriet" data-zavriet aria-label="Zavrieť">&times;</button></div>
+  <p>Aplikácia porovná hodnoty z Apple Watch s tvojím priemerom za 28 dní, preloží ich na slovné hodnoty
+    (napr. tep <i>zvýšený</i>) a pomocou 36 fuzzy pravidiel vypočíta <b>index pripravenosti</b> a vhodný typ
+    tréningu. Hodnoty sú z posledného dňa v dátach, meniť ich môžeš posuvníkmi alebo scenármi.</p>
+
+  <h3>Pojmy</h3>
+  <dl class="vysvetlivky">
+    <dt>Pokojový tep</dt>
+    <dd>Údery srdca za minútu v pokoji. Vyšší ako zvyčajne = telo sa ešte zotavuje.</dd>
+    <dt>HRV</dt>
+    <dd>Kolísanie času medzi údermi srdca v ms. Vyššia = oddýchnuté telo, nižšia = únava alebo stres.</dd>
+    <dt>Pocit 0–10</dt>
+    <dd>Ako sa dnes cítiš, nahrádza spánok.<table class="skala" id="skala"></table></dd>
+    <dt>ACWR</dt>
+    <dd>Záťaž za 7 dní / priemer za 28 dní. 0,85–1,25 = optimum, nad 1,5 = riziko preťaženia.</dd>
+    <dt>Regenerácia</dt>
+    <dd>Zotavenie 0–100 vypočítané z tepu a HRV.</dd>
+    <dt>Index pripravenosti</dt>
+    <dd>0–25 regenerácia, 25–45 ľahký, 45–65 bežný, 65–100 náročný tréning.</dd>
+  </dl>
+  <p class="napoveda">Aplikácia je podpora rozhodovania, nie lekárska diagnóza.</p>
+</dialog>
+
+<script src="fuzzy.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

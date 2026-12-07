@@ -1,0 +1,395 @@
+{
+ "datum": "2026-12-06",
+ "obdobie_od": "2024-01-01",
+ "pocet_dni": 1071,
+ "pocet_treningov": 593,
+ "hranice": {
+  "tep": [
+   -5.7,
+   -0.2,
+   -0.2,
+   6.0
+  ],
+  "hrv": [
+   -25.4,
+   -1.7,
+   -1.7,
+   24.8
+  ],
+  "acwr": [
+   0.6,
+   0.85,
+   1.25,
+   1.5
+  ],
+  "pocit": [
+   2,
+   5,
+   5,
+   8
+  ],
+  "regeneracia": [
+   25,
+   50,
+   50,
+   75
+  ]
+ },
+ "dnes": {
+  "pokojovy_tep": 61,
+  "hrv": 25,
+  "acwr": 1.08,
+  "tep_priemer": 62.29,
+  "hrv_priemer": 59.76,
+  "hrv_predosle": [
+   52.01,
+   47.16
+  ]
+ },
+ "kategorie": [
+  "regenerácia",
+  "ľahký",
+  "bežný",
+  "náročný"
+ ],
+ "popis": {
+  "regenerácia": "Oddych alebo regenerácia – chôdza, mobilita, strečing.",
+  "ľahký": "Ľahký tréning – pokojný beh alebo bicykel, ľahšie váhy, nižší objem.",
+  "bežný": "Bežný tréning – štandardný silový tréning, karate alebo stredne náročný beh.",
+  "náročný": "Náročný tréning – ťažký silový tréning, intervaly, tempový beh."
+ },
+ "pocit_skala": [
+  {
+   "od": 0,
+   "do": 0,
+   "text": "úplne zle – som chorá, mám bolesť alebo horúčku, dnes netrénovať"
+  },
+  {
+   "od": 1,
+   "do": 2,
+   "text": "veľmi zle – vyčerpaná, takmer som nespala, silná svalovica"
+  },
+  {
+   "od": 3,
+   "do": 4,
+   "text": "skôr zle – unavená, ťažké nohy, slabší spánok alebo stres"
+  },
+  {
+   "od": 5,
+   "do": 5,
+   "text": "priemerne – bežný deň, žiadna veľká únava ani energia navyše"
+  },
+  {
+   "od": 6,
+   "do": 7,
+   "text": "dobre – oddýchnutá, bez svalovice, mám chuť trénovať"
+  },
+  {
+   "od": 8,
+   "do": 9,
+   "text": "veľmi dobre – plná energie, dobre vyspatá, motivovaná"
+  },
+  {
+   "od": 10,
+   "do": 10,
+   "text": "výborne – najlepší možný stav, cítim sa na osobný rekord"
+  }
+ ],
+ "fis1": [
+  {
+   "tep": "zvýšený",
+   "hrv": "znížená",
+   "regeneracia": "zlá"
+  },
+  {
+   "tep": "zvýšený",
+   "hrv": "normálna",
+   "regeneracia": "zlá"
+  },
+  {
+   "tep": "zvýšený",
+   "hrv": "zvýšená",
+   "regeneracia": "stredná"
+  },
+  {
+   "tep": "normálny",
+   "hrv": "znížená",
+   "regeneracia": "zlá"
+  },
+  {
+   "tep": "normálny",
+   "hrv": "normálna",
+   "regeneracia": "stredná"
+  },
+  {
+   "tep": "normálny",
+   "hrv": "zvýšená",
+   "regeneracia": "dobrá"
+  },
+  {
+   "tep": "znížený",
+   "hrv": "znížená",
+   "regeneracia": "stredná"
+  },
+  {
+   "tep": "znížený",
+   "hrv": "normálna",
+   "regeneracia": "dobrá"
+  },
+  {
+   "tep": "znížený",
+   "hrv": "zvýšená",
+   "regeneracia": "dobrá"
+  }
+ ],
+ "fis2": [
+  {
+   "pocit": "zlý",
+   "regeneracia": "zlá",
+   "zataz": "nízka",
+   "pripravenost": "regenerácia"
+  },
+  {
+   "pocit": "zlý",
+   "regeneracia": "zlá",
+   "zataz": "optimálna",
+   "pripravenost": "regenerácia"
+  },
+  {
+   "pocit": "zlý",
+   "regeneracia": "zlá",
+   "zataz": "vysoká",
+   "pripravenost": "regenerácia"
+  },
+  {
+   "pocit": "zlý",
+   "regeneracia": "stredná",
+   "zataz": "nízka",
+   "pripravenost": "ľahký"
+  },
+  {
+   "pocit": "zlý",
+   "regeneracia": "stredná",
+   "zataz": "optimálna",
+   "pripravenost": "ľahký"
+  },
+  {
+   "pocit": "zlý",
+   "regeneracia": "stredná",
+   "zataz": "vysoká",
+   "pripravenost": "regenerácia"
+  },
+  {
+   "pocit": "zlý",
+   "regeneracia": "dobrá",
+   "zataz": "nízka",
+   "pripravenost": "ľahký"
+  },
+  {
+   "pocit": "zlý",
+   "regeneracia": "dobrá",
+   "zataz": "optimálna",
+   "pripravenost": "ľahký"
+  },
+  {
+   "pocit": "zlý",
+   "regeneracia": "dobrá",
+   "zataz": "vysoká",
+   "pripravenost": "ľahký"
+  },
+  {
+   "pocit": "priemerný",
+   "regeneracia": "zlá",
+   "zataz": "nízka",
+   "pripravenost": "ľahký"
+  },
+  {
+   "pocit": "priemerný",
+   "regeneracia": "zlá",
+   "zataz": "optimálna",
+   "pripravenost": "ľahký"
+  },
+  {
+   "pocit": "priemerný",
+   "regeneracia": "zlá",
+   "zataz": "vysoká",
+   "pripravenost": "regenerácia"
+  },
+  {
+   "pocit": "priemerný",
+   "regeneracia": "stredná",
+   "zataz": "nízka",
+   "pripravenost": "bežný"
+  },
+  {
+   "pocit": "priemerný",
+   "regeneracia": "stredná",
+   "zataz": "optimálna",
+   "pripravenost": "bežný"
+  },
+  {
+   "pocit": "priemerný",
+   "regeneracia": "stredná",
+   "zataz": "vysoká",
+   "pripravenost": "ľahký"
+  },
+  {
+   "pocit": "priemerný",
+   "regeneracia": "dobrá",
+   "zataz": "nízka",
+   "pripravenost": "náročný"
+  },
+  {
+   "pocit": "priemerný",
+   "regeneracia": "dobrá",
+   "zataz": "optimálna",
+   "pripravenost": "bežný"
+  },
+  {
+   "pocit": "priemerný",
+   "regeneracia": "dobrá",
+   "zataz": "vysoká",
+   "pripravenost": "ľahký"
+  },
+  {
+   "pocit": "dobrý",
+   "regeneracia": "zlá",
+   "zataz": "nízka",
+   "pripravenost": "ľahký"
+  },
+  {
+   "pocit": "dobrý",
+   "regeneracia": "zlá",
+   "zataz": "optimálna",
+   "pripravenost": "ľahký"
+  },
+  {
+   "pocit": "dobrý",
+   "regeneracia": "zlá",
+   "zataz": "vysoká",
+   "pripravenost": "regenerácia"
+  },
+  {
+   "pocit": "dobrý",
+   "regeneracia": "stredná",
+   "zataz": "nízka",
+   "pripravenost": "bežný"
+  },
+  {
+   "pocit": "dobrý",
+   "regeneracia": "stredná",
+   "zataz": "optimálna",
+   "pripravenost": "bežný"
+  },
+  {
+   "pocit": "dobrý",
+   "regeneracia": "stredná",
+   "zataz": "vysoká",
+   "pripravenost": "ľahký"
+  },
+  {
+   "pocit": "dobrý",
+   "regeneracia": "dobrá",
+   "zataz": "nízka",
+   "pripravenost": "náročný"
+  },
+  {
+   "pocit": "dobrý",
+   "regeneracia": "dobrá",
+   "zataz": "optimálna",
+   "pripravenost": "náročný"
+  },
+  {
+   "pocit": "dobrý",
+   "regeneracia": "dobrá",
+   "zataz": "vysoká",
+   "pripravenost": "bežný"
+  }
+ ],
+ "typy": [
+  {
+   "typ": "Intervaly / tempový beh",
+   "pasmo": [
+    55,
+    75,
+    100,
+    100
+   ],
+   "odstup": [
+    24,
+    48
+   ],
+   "hodiny": 17.7
+  },
+  {
+   "typ": "Ťažký silový tréning",
+   "pasmo": [
+    50,
+    70,
+    100,
+    100
+   ],
+   "odstup": [
+    24,
+    48
+   ],
+   "hodiny": 60.3
+  },
+  {
+   "typ": "Karate",
+   "pasmo": [
+    40,
+    55,
+    80,
+    95
+   ],
+   "odstup": [
+    24,
+    48
+   ],
+   "hodiny": 398.2
+  },
+  {
+   "typ": "Stredný silový tréning",
+   "pasmo": [
+    30,
+    45,
+    65,
+    85
+   ],
+   "odstup": [
+    24,
+    48
+   ],
+   "hodiny": 60.3
+  },
+  {
+   "typ": "Ľahký beh / bicykel",
+   "pasmo": [
+    15,
+    30,
+    55,
+    70
+   ],
+   "odstup": [
+    12,
+    24
+   ],
+   "hodiny": 17.7
+  },
+  {
+   "typ": "Chôdza / mobilita",
+   "pasmo": [
+    0,
+    0,
+    25,
+    45
+   ],
+   "odstup": [
+    0,
+    0
+   ],
+   "hodiny": null
+  }
+ ]
+}
